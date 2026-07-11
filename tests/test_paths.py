@@ -25,3 +25,11 @@ def test_unique_path_adds_suffix(tmp_path):
     existing.mkdir()
 
     assert unique_path(existing) == tmp_path / "sample_2"
+
+
+def test_unique_path_skips_existing_suffixes(tmp_path):
+    sample = tmp_path / "sample"
+    sample.mkdir()
+    (tmp_path / "sample_2").mkdir()
+
+    assert unique_path(sample) == tmp_path / "sample_3"
